@@ -244,7 +244,6 @@ button,select,input{font:inherit;color:inherit}
     <button class="chip" type="button" data-cat="table" aria-pressed="false">Table</button>
   </div>
   <div class="bgrid" id="bgrid"></div>
-  <p class="note">Tarifs et disponibilités d’exemple. Les images sont tirées du film du club.</p>
 </section>
 <style>
 /* Sections du club : même langage que le film (Cormorant léger, capitales espacées, filets champagne) */
@@ -299,6 +298,43 @@ button,select,input{font:inherit;color:inherit}
 .map{display:grid;place-items:center;gap:18px;min-height:280px;padding:30px;text-align:center;border:1px solid rgba(200,162,107,.22);background:radial-gradient(circle at 50% 45%,rgba(200,162,107,.14),transparent 60%),#16120f}
 .map svg{width:46px;height:46px;fill:none;stroke:var(--ocre);stroke-width:1}
 .map p{margin:0;color:var(--soft)}
+.carte{position:relative;padding:clamp(34px,4vw,54px) clamp(22px,3.4vw,50px);border:1px solid rgba(200,162,107,.45);text-align:center;display:grid;gap:34px;background:linear-gradient(180deg,#1a1612,#14110e)}
+.carte::before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,162,107,.18);pointer-events:none}
+.carte-t{margin:0;font:300 italic clamp(30px,3vw,40px)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.course{display:grid;gap:22px}
+.course h4{margin:0;display:flex;align-items:center;gap:16px;font:400 11px/1 Jost,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--ocre)}
+.course h4::before,.course h4::after{content:"";flex:1;height:1px;background:rgba(200,162,107,.3)}
+.plat{display:grid;gap:4px;justify-items:center}
+.plat span,.carte-menu span{font:300 clamp(21px,1.9vw,25px)/1.2 "Cormorant Garamond",serif;color:var(--ink)}
+.plat small,.carte-menu small{font-size:13.5px;color:var(--soft);font-style:italic}
+.plat b,.carte-menu b{font:400 12px/1 Jost,sans-serif;letter-spacing:.2em;color:var(--ocre);margin-top:6px}
+.carte-menu{display:grid;gap:6px;justify-items:center;padding-top:28px;border-top:1px solid rgba(200,162,107,.3)}
+.carte-menu b{font:300 30px/1 "Cormorant Garamond",serif;letter-spacing:0;color:var(--ink)}
+.plan{display:flex;flex-direction:column;gap:18px}
+.plan .cta{margin-top:auto;align-self:flex-start}
+.plan ul{margin-bottom:8px}
+.split .pic{position:sticky;top:110px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.duo img+img{opacity:0;animation:duo 12s ease-in-out infinite}
+@keyframes duo{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media(max-width:860px){.split .pic{position:relative;top:0}}
+.plan-sub{margin:-8px 0 0;font-size:13px;color:var(--soft);letter-spacing:.02em}
+.plans.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.plans.four .plan h3{font-size:30px}
+.plan li{line-height:1.5}
+.compare{margin-top:40px;overflow-x:auto;border:1px solid rgba(200,162,107,.22)}
+.compare table{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px}
+.compare th,.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);font-weight:300;color:var(--soft)}
+.compare thead th{font:400 11px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ocre);background:#16120f}
+.compare tbody th{color:var(--ink)}
+.compare td:nth-child(3){background:rgba(200,162,107,.06)}
+.compare tr:last-child>*{border-bottom:0}
+.plan-foot{margin:22px 0 0;font-size:13.5px;color:var(--soft);max-width:80ch}
+.finale .choices .cta{background:rgba(14,12,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none}
+.finale .choices .cta:first-child{background:rgba(200,162,107,.92);color:#14100c;border-color:var(--ocre)}
+.finale .choices .cta:hover{background:var(--ink);color:#14100c}
+.finale{background:radial-gradient(ellipse 70% 60% at center,rgba(14,12,10,.72),rgba(14,12,10,.25) 75%)}
+.finale h2,.finale p{text-shadow:0 2px 24px rgba(0,0,0,.6)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:860px){
@@ -312,65 +348,109 @@ button,select,input{font:inherit;color:inherit}
   <div class="sec-head reveal">
     <span class="k">Adhésions</span>
     <h2 id="tarifsT">Être <em>chez soi</em> au club</h2>
-    <p>Trois façons de vivre Maison Ocre, de la simple partie à l’adhésion qui ouvre toutes les portes de la maison.</p>
+    <p>Trois façons de vivre Maison Ocre, de la partie ponctuelle à l’adhésion qui ouvre toutes les portes de la maison.</p>
   </div>
   <div class="plans">
     <article class="plan reveal">
-      <span class="k">Invité</span><h3>À la séance</h3>
+      <span class="k">Sans adhésion</span><h3>Invité</h3>
       <span class="price">36 €<small>le court padel, l’heure</small></span>
-      <ul><li>Réservation jusqu’à 7 jours à l’avance</li><li>Raquettes et balles fournies</li><li>Vestiaires et serviettes inclus</li><li>Spa et restaurant sur réservation</li></ul>
+      <p class="plan-sub">48 € en heures pleines · aucun engagement</p>
+      <ul><li>Réservation jusqu’à 3 jours à l’avance</li><li>Raquettes, balles et serviettes fournies</li><li>Vestiaires et douches inclus</li><li>Spa, pool house et restaurant au tarif public</li></ul>
       <a class="cta ghost" href="#reserver" data-scroll-book>Réserver un créneau</a>
     </article>
     <article class="plan star reveal">
-      <span class="k">Le plus choisi</span><h3>Membre Saison</h3>
-      <span class="price">190 €<small>par mois</small></span>
-      <ul><li>Courts en accès libre aux heures creuses</li><li>Réservation jusqu’à 14 jours à l’avance</li><li>Accès au hammam et au bassin deux fois par mois</li><li>Tournois et soirées des membres</li></ul>
+      <span class="k">Le plus choisi</span><h3>Membre Club</h3>
+      <span class="price">165 €<small>par mois</small></span>
+      <p class="plan-sub">ou 1 790 € l’année · droit d’entrée 350 €</p>
+      <ul><li>Courts illimités en heures creuses, 4 h par semaine en heures pleines</li><li>Réservation jusqu’à 10 jours à l’avance</li><li>Hammam, sauna et bassin deux fois par mois</li><li>Casier nominatif et service de cordage</li><li>Tournois et soirées des membres</li><li>−10 % au restaurant et au spa</li></ul>
       <button class="cta" type="button" data-book="membre">Demander une adhésion</button>
     </article>
     <article class="plan reveal">
-      <span class="k">Toutes les portes</span><h3>Membre Privilège</h3>
-      <span class="price">340 €<small>par mois</small></span>
-      <ul><li>Courts à toute heure, invités compris</li><li>Spa et pool house en accès illimité</li><li>Un cours particulier offert chaque mois</li><li>Table réservée en terrasse les soirs d’été</li></ul>
+      <span class="k">Toutes les portes</span><h3>Membre Signature</h3>
+      <span class="price">320 €<small>par mois</small></span>
+      <p class="plan-sub">ou 3 450 € l’année · droit d’entrée 750 €</p>
+      <ul><li>Courts illimités à toute heure</li><li>Réservation jusqu’à 21 jours à l’avance</li><li>Spa et pool house en accès libre</li><li>Un cours particulier offert chaque mois</li><li>Un invité par semaine, sans supplément</li><li>Conciergerie dédiée et table réservée en terrasse</li><li>−20 % au restaurant et au spa</li></ul>
       <button class="cta ghost" type="button" data-book="membre">Demander une adhésion</button>
     </article>
   </div>
-  <p class="note">Tarifs d’exemple, à remplacer par les vrais tarifs du club.</p>
+  <div class="compare reveal" role="region" aria-label="Comparer les formules" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Ce qui est compris</th><th scope="col">Invité</th><th scope="col">Club</th><th scope="col">Signature</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Accès aux courts</th><td>À l’heure</td><td>Heures creuses illimitées</td><td>Illimité</td></tr>
+        <tr><th scope="row">Réservation à l’avance</th><td>3 jours</td><td>10 jours</td><td>21 jours</td></tr>
+        <tr><th scope="row">Hammam, sauna, bassin</th><td>65 € l’accès</td><td>2 accès par mois</td><td>Illimité</td></tr>
+        <tr><th scope="row">Pool house</th><td>45 € la journée</td><td>25 € la journée</td><td>Inclus</td></tr>
+        <tr><th scope="row">Cours particulier offert</th><td>—</td><td>—</td><td>1 par mois</td></tr>
+        <tr><th scope="row">Invités</th><td>—</td><td>20 € par invité</td><td>1 par semaine inclus</td></tr>
+        <tr><th scope="row">Casier nominatif</th><td>—</td><td>Inclus</td><td>Inclus</td></tr>
+        <tr><th scope="row">Restaurant et soins</th><td>Tarif public</td><td>−10 %</td><td>−20 %</td></tr>
+        <tr><th scope="row">Conciergerie dédiée</th><td>—</td><td>—</td><td>Incluse</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="plan-foot reveal">Formule Famille : +90 € par mois et par proche (conjoint, enfants de moins de 18 ans). Offre entreprise sur demande. Heures creuses : du lundi au vendredi, de 9 h à 17 h.</p>
 </section>
 
 <section class="sec" id="cours" aria-labelledby="coursT">
   <div class="sec-head reveal">
     <span class="k">Cours &amp; stages</span>
     <h2 id="coursT">Progresser, <em>sans hâte</em></h2>
-    <p>Nos entraîneurs diplômés d’État accompagnent chaque joueur, du premier échange au tournoi.</p>
+    <p>Nos entraîneurs diplômés d’État accompagnent chaque joueur, du premier échange au tournoi. Les membres bénéficient de −15 % sur tous les cours.</p>
   </div>
-  <div class="rows">
-    <div class="row reveal"><h3>Cours particulier</h3><p>Une heure en tête à tête avec un entraîneur, sur le créneau de votre choix.</p><span class="price">75 €<small>l’heure</small></span></div>
-    <div class="row reveal"><h3>Cours collectif</h3><p>Quatre joueurs de même niveau, chaque semaine, d’octobre à juin.</p><span class="price">35 €<small>par séance</small></span></div>
-    <div class="row reveal"><h3>Stage adultes</h3><p>Cinq matinées de jeu, déjeuners en terrasse et accès au spa l’après-midi.</p><span class="price">390 €<small>la semaine</small></span></div>
-    <div class="row reveal"><h3>Académie enfants</h3><p>De 6 à 14 ans, le mercredi et le samedi, en petits groupes.</p><span class="price">520 €<small>la saison</small></span></div>
+  <div class="plans four">
+    <article class="plan reveal">
+      <span class="k">Sur mesure</span><h3>Cours particulier</h3>
+      <span class="price">70 €<small>l’heure</small></span>
+      <p class="plan-sub">Carnet de 10 heures : 630 €</p>
+      <ul><li>Un entraîneur pour vous seul</li><li>Analyse vidéo de votre jeu</li><li>Créneau de votre choix, 7 h – 22 h</li></ul>
+      <button class="cta ghost" type="button" data-book="cours">Réserver</button>
+    </article>
+    <article class="plan reveal">
+      <span class="k">À quatre</span><h3>Cours collectif</h3>
+      <span class="price">32 €<small>par personne</small></span>
+      <p class="plan-sub">1 h 30 · trimestre de 12 séances : 360 €</p>
+      <ul><li>Groupes de 4 joueurs de même niveau</li><li>Chaque semaine, d’octobre à juin</li><li>Matchs encadrés en fin de séance</li></ul>
+      <button class="cta ghost" type="button" data-book="cours">Réserver</button>
+    </article>
+    <article class="plan star reveal">
+      <span class="k">Une semaine</span><h3>Stage intensif</h3>
+      <span class="price">490 €<small>les 5 jours</small></span>
+      <p class="plan-sub">3 h de jeu par jour · déjeuner inclus</p>
+      <ul><li>Technique, tactique et préparation physique</li><li>Déjeuners en terrasse</li><li>Accès au spa chaque après-midi</li></ul>
+      <button class="cta" type="button" data-book="cours">Réserver</button>
+    </article>
+    <article class="plan reveal">
+      <span class="k">6 à 17 ans</span><h3>Académie jeunes</h3>
+      <span class="price">590 €<small>la saison</small></span>
+      <p class="plan-sub">Mercredi et samedi · septembre à juin</p>
+      <ul><li>Groupes de 6 enfants au maximum</li><li>Tournois internes chaque trimestre</li><li>Tenue de l’académie offerte</li></ul>
+      <button class="cta ghost" type="button" data-book="cours">Réserver</button>
+    </article>
   </div>
-  <div class="side-cta reveal"><button class="cta" type="button" data-book="cours">Réserver un cours</button></div>
 </section>
 
 <section class="sec" id="restaurant" aria-labelledby="tableT">
   <div class="split">
-    <div class="pic reveal"><canvas width="900" height="1125" data-at="6,.3" aria-hidden="true"></canvas></div>
+    <div class="pic duo reveal"><img src="img/table-terrasse.jpg" alt="Table dressée sur la terrasse du restaurant au coucher du soleil" width="768" height="1344" loading="lazy" decoding="async"><img src="img/table-assiette.jpg" alt="Carré d’agneau et verre de rosé sur la terrasse" width="768" height="1344" loading="lazy" decoding="async"></div>
     <div>
       <div class="sec-head reveal">
         <span class="k">Le restaurant</span>
         <h2 id="tableT">La table <em>du soir</em></h2>
         <p>Une cuisine de marché, des produits de Provence et une terrasse tournée vers le soleil couchant.</p>
       </div>
-      <div class="menu-carte reveal">
-        <div><h4>Pour commencer</h4>
-          <div class="dish"><span>Tomates anciennes, burrata et basilic<small>huile d’olive de la vallée des Baux</small></span><b>18 €</b></div>
-          <div class="dish"><span>Carpaccio de daurade<small>agrumes, fenouil croquant</small></span><b>22 €</b></div></div>
-        <div><h4>Au plat</h4>
-          <div class="dish"><span>Agneau des Alpilles rôti<small>jus au thym, légumes du potager</small></span><b>38 €</b></div>
-          <div class="dish"><span>Loup de Méditerranée<small>artichauts barigoule</small></span><b>36 €</b></div></div>
-        <div><h4>Pour finir</h4>
-          <div class="dish"><span>Abricots rôtis au miel de lavande<small>glace à l’amande</small></span><b>14 €</b></div>
-          <div class="dish"><span>Menu du marché<small>entrée, plat et dessert</small></span><b>68 €</b></div></div>
+      <div class="carte reveal">
+        <p class="carte-t">La carte</p>
+        <div class="course"><h4>Pour commencer</h4>
+          <div class="plat"><span>Tomates anciennes, burrata et basilic</span><small>huile d’olive de la vallée des Baux</small><b>18 €</b></div>
+          <div class="plat"><span>Carpaccio de daurade royale</span><small>agrumes confits, fenouil croquant</small><b>22 €</b></div></div>
+        <div class="course"><h4>Au plat</h4>
+          <div class="plat"><span>Carré d’agneau des Alpilles</span><small>jus au thym, légumes du potager</small><b>38 €</b></div>
+          <div class="plat"><span>Loup de Méditerranée</span><small>artichauts barigoule, safran</small><b>36 €</b></div></div>
+        <div class="course"><h4>Pour finir</h4>
+          <div class="plat"><span>Abricots rôtis au miel de lavande</span><small>glace à l’amande</small><b>14 €</b></div>
+          <div class="plat"><span>Tarte fine au citron de Menton</span><small>meringue au thym</small><b>14 €</b></div></div>
+        <div class="carte-menu"><span>Menu du marché</span><small>entrée, plat et dessert · selon la cueillette du jour</small><b>68 €</b></div>
       </div>
       <div class="side-cta reveal"><button class="cta" type="button" data-book="table">Réserver une table</button></div>
     </div>
@@ -379,7 +459,7 @@ button,select,input{font:inherit;color:inherit}
 
 <section class="sec" id="soins" aria-labelledby="spaT">
   <div class="split rev">
-    <div class="pic reveal"><canvas width="900" height="1125" data-at="4,.25" aria-hidden="true"></canvas></div>
+    <div class="pic duo reveal"><img src="img/hammam.jpg" alt="Le hammam en travertin sous sa coupole" width="768" height="1344" loading="lazy" decoding="async"><img src="img/salle-de-soin.jpg" alt="Salle de soin du spa face aux cyprès" width="768" height="1344" loading="lazy" decoding="async"></div>
     <div>
       <div class="sec-head reveal">
         <span class="k">Le spa</span>
